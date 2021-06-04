@@ -1,33 +1,49 @@
 <?php
 /*
 Plugin Name: zipaddr-jp
-Plugin URI: http://zipaddr2.com/wordpress/
+Plugin URI: https://zipaddr2.com/wordpress/
 Description: The input convert an address from a zip code automatically.
-Version: 1.0.1
+Version: 1.24
 Author: Tatsuro, Terunuma
-Author URI: http://pierre-soft.com/
+Author URI: https://pierre-soft.com/
 */
-define('ZipAddr_VERSION', '1.0.1');
+define('zipaddr_VERS', '1.24');
+define('zipaddr_KEYS', 'zipaddr-config');
+define('zipaddr_SYS',  'sys_');
+define('zipaddr_COM',  'https://zipaddr.com/');
+define('zipaddr2COM',  'https://zipaddr2.com/');
+define('zipaddr_git',  'https://zipaddr.github.io/');
+define('zipaddr_DEFINE', 'zipaddr_define');
+define('zipaddrMei', plugin_basename(dirname(__FILE__)));
+define('zipaddr_PLUGIN_DIR', plugin_dir_path(__FILE__)); // /myplugin/
+define('zipaddr_FILE1', str_replace("/".zipaddrMei."/","",zipaddr_PLUGIN_DIR)."/zipaddr_define.txt"); //‹Œ
+define('zipaddr_FILE2', zipaddr_PLUGIN_DIR."include/zipaddrjp_define.php"); //V
 
-function zipaddr_jp_change($output){
-	if( strstr($output,'zip') == false ) {return $output;}
-$pn = explode('/', plugin_basename(__FILE__));
-$plugin_name = $pn[0];
-$ac = '1';
-$ul = 'http://zipaddr.com/js/zipaddr7.js';
-$u2 ='http://zipaddr2.com/js/zipaddr3.js';
-$uls= 'https://zipaddr-com.ssl-xserver.jp/js/zipaddr7.js';
-$u2s='https://zipaddr2-com.ssl-xserver.jp/js/zipaddr3.js';
-if( isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] == 'on' ) $ssl= "1";
-else $ssl= "";
-	 if( $ac == "2" && $ssl == "1" ) $uls= $u2s;
-else if( $ac == "2" )                $uls= $u2;
-else if( $ssl == "1" ) $uls= $uls;
-else                   $uls= $ul;
-$js = '<script src="'. $uls .'" charset="UTF-8"></script>';
-$ky = '<form';
-	return str_ireplace($ky, $js.$ky, $output);
+	$plugin_name= "";
+	if( isset($_GET['page']) ){
+		$plugin_name= trim($_GET['page']);
+		$plugin_name= htmlspecialchars($plugin_name, ENT_QUOTES);
+		$plugin_name= substr($plugin_name,0,6);
+	}
+	require_once zipaddr_PLUGIN_DIR.'include/zipaddrjp_config.php';
+
+if( is_admin() && $plugin_name == "usces_" ){     // welcart
+	define( 'zipaddr_IDENT', '3');
+	require_once zipaddr_PLUGIN_DIR.'zipaddr.php';
+	add_filter('usces_filter_apply_admin_addressform', 'zipaddr_jp_usces', 99999, 3);// welcart
 }
-
-add_filter( 'the_content', 'zipaddr_jp_change', 99999);
+else
+if( is_admin() ){                                 // admin
+	define( 'zipaddr_IDENT', '2');
+	require_once zipaddr_PLUGIN_DIR.'admin.php';
+	add_action('admin_menu', 'zipaddr_admin_menu');
+	if( function_exists('register_uninstall_hook') ) {register_uninstall_hook( __FILE__, 'zipaddr_uninstall' );} // uninstallŒÄo‚µ
+}
+else {                                            // user
+	define( 'zipaddr_IDENT', '1');
+	require_once zipaddr_PLUGIN_DIR.'zipaddr.php';
+	add_filter('usces_filter_apply_addressform', 'zipaddr_jp_usces', 99999, 3);// welcart
+	add_filter('usces_filter_cart_delivery_script','zipaddr_jp_welcart', 99999, 3);// welcart
+	add_filter('the_content', 'zipaddr_jp_change', 99999); // html change
+}
 ?>
