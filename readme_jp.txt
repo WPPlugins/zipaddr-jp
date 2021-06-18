@@ -24,9 +24,9 @@ MySQL 未使用
 はじめにzipaddrはサービス・プロバイダで、無料のhttps://zipaddr.com/と有償のhttps://zipaddr2.com/があります。
 当プラグインはWordpressとzipaddrをアプリケーション連携させます。
 具体的には次のようなjavascript文を1行、生成します。
-<script src="https://zipaddr.com/js/zipaddrx.js"   charset="UTF-8"></script> or
-<script src="https://zipaddr2.com/js/zipaddr3.js"  charset="UTF-8"></script> or
-<script src="https://zipaddr2.com/js/zipaddr30.js" charset="UTF-8"></script>
+&lt;script src="https://zipaddr.com/js/zipaddrx.js"   charset="UTF-8"&gt;&lt;/script&gt; or
+&lt;script src="https://zipaddr2.com/js/zipaddr3.js"  charset="UTF-8"&gt;&lt;/script&gt; or
+&lt;script src="https://zipaddr2.com/js/zipaddr30.js" charset="UTF-8"&gt;&lt;/script&gt;
 
 主な動作手順は次のようになります。
 1.起動設定後に郵便番号の入力を待ちます。
@@ -52,6 +52,10 @@ zipaddr-jpを使用中に起こった如何なる損害も自己責任となります。
 
 == Changelog ==
 【更新履歴】
+
+= 1.25 =
+[2021/06/19]
+・WPFormsをサポートしました。
 
 = 1.24 =
 [2021/06/19]

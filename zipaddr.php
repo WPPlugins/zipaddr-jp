@@ -7,8 +7,31 @@ function zipaddr_jp_change($output, $opt=""){
 		$da= ($data=="&nbsp;") ?  $data : htmlspecialchars($data,ENT_QUOTES,'UTF-8');
 		$$key= $da;
 	}
-	$ninja= strstr($output,'ninja-forms-');
-	if( strstr($output,'zip')==true || strstr($output,'postc')==true || $sys_drct!="" || !empty($ninja) ){;} //kword
+	$apid= "";
+	$contf7= strstr($output, 'wpcf7-form-');      //Contact Form 7
+	$mwform= strstr($output, 'mw_wp_form_');      //MW WP Form
+	$trustf= strstr($output, '#trust-form');      //Trust Form
+	$ninjaf= strstr($output, 'ninja-forms-');     //Ninja Forms
+	$wpmem=  strstr($output, 'id="wpmem_reg"');   //WP-Members
+	$wpfms=  strstr($output, 'id="wpforms-form-');//WPForms
+	$yubin=  strstr($output, '郵便番号');
+//	if( empty($sys_syid) ){
+//フォームの自動判定
+	if( !empty($contf7) ) $sys_syid="ContactForm7";
+	else
+	if( !empty($mwform) ) $sys_syid="MWWPForm";
+	else
+	if( !empty($trustf) ){$sys_syid="TrustForm";  $apid="trustform";}
+	else
+	if( !empty($ninjaf) ) $sys_syid="NinjaForms";
+	else
+	if( !empty($wpmem) ) {$sys_syid="WP-Members"; $apid="wpmembers"; $sys_dyna="1";}
+	else
+	if( !empty($wpfms) ) {$sys_syid="WPForms";    $apid="wpforms"; }
+//	}
+	if( strstr($output,'zip')==true || strstr($output,'postc')==true || $sys_drct!="" ){;} //kword
+	else
+	if( !empty($wpfms) && !empty($yubin) ){;}
 	else  return $output;
 
 	$jsfile= '<script type="text/javascript" charset="UTF-8"';
@@ -30,11 +53,13 @@ if(isset($_SERVER['HTTPS'])) {$http=(empty($_SERVER['HTTPS'])||$_SERVER['HTTPS']
                                          $uls= zipaddr_COM.'js/zipaddr7.js';
 	 if( $sys_site == "3" )              $uls= zipaddr_git.   'zipaddr30.js';
 else if( $sys_site == "2" )              $uls= zipaddr_git.   'zipaddr3.js';
-else if( $sys_site == "4" )              $uls= zipaddr_COM.'js/zipaddrx.js';
+else if( $sys_site == "4" )              $uls= zipaddr_git.   'zipaddrx.js';
 	$pre=($sys_site=="4") ?  "D." : "ZP.";        // prefix
+//モジュール・ファイル生成
 	$js = $jsfile.' src="'.$uls.'?v='.zipaddr_VERS.'"></script>';
+//オプション・パラメータ生成
 	$js.= $jsfile.">function zipaddr_ownb(){" .$pre."dli='".$sys_deli."';";
-	$js.= empty($ninja) ? $pre."wp='1';" : $pre."wp='2';";
+	$js.= empty($ninjaf) ? $pre."wp='1';" : $pre."wp='2';";
 	$js.= $pre."uver='".get_bloginfo('version')."';";
 //	$js.= $pre."min=".$sys_keta.";"  .$pre."uver='".get_bloginfo('version')."';";
 //	if( $opt != "" )    $js.= $pre."welcart='1';";
@@ -48,13 +73,19 @@ else if( $sys_site == "4" )              $uls= zipaddr_COM.'js/zipaddrx.js';
 	if( $sys_dyna!="" ) $js.= $pre."dyna='".  $sys_dyna."';";
 	if( defined('zipaddr_IDENT') && zipaddr_IDENT == "3" ) $js.= $pre."usces='1';";
 	$js.= '}</script>';
+//pmファイル生成
+	if( !empty($apid) ){
+		$js.= $jsfile.' src="'.zipaddr_git.$apid.'.js"></script>';
+	}
+//stylesheetファイル生成
 	if( $sys_site=="2" || $sys_site=="3" ) $js.= '<link rel="stylesheet" href="'.$lcpath.'" />'; // style
+//オウンコード設定パラメータ生成
 	if( $sys_parm != "" ){
 		$sys_parm= str_replace("|", ",", $sys_parm);
 		$js.= '<input type="hidden" name="zipaddr_param" id="zipaddr_param" value="'.$sys_parm.'">';
 	}
 		 if( !empty($opt) )       $ans= $output.$js;
-	else if( !empty($ninja) )     $ans= $output.$js; //NinjaForms
+	else if( !empty($ninjaf) )    $ans= $output.$js; //NinjaForms
 	else if( !empty($sys_drct) ) {$ans= $output;  // 無条件挿入
 		$urlh= isset($_SERVER['REQUEST_URI']) ?  $_SERVER['REQUEST_URI'] : "";
 		$wk= explode(";", $sys_drct);

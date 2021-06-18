@@ -14,9 +14,9 @@ Firstly zipaddr has two sites of zipaddr.com and zipaddr2.com in a service provi
 In zipaddr.com, free site, the other are pay sites.
 This plugin makes Wordpress and zipaddr work together.
 Specifically, generate the following javascript statement on one line.
-<script src="https://zipaddr.com/js/zipaddrx.js"   charset="UTF-8"></script> or
-<script src="https://zipaddr2.com/js/zipaddr3.js"  charset="UTF-8"></script> or
-<script src="https://zipaddr2.com/js/zipaddr30.js" charset="UTF-8"></script>
+&lt;script src="https://zipaddr.com/js/zipaddrx.js"   charset="UTF-8"&gt;&lt;/script&gt; or
+&lt;script src="https://zipaddr2.com/js/zipaddr3.js"  charset="UTF-8"&gt;&lt;/script&gt; or
+&lt;script src="https://zipaddr2.com/js/zipaddr30.js" charset="UTF-8"&gt;&lt;/script&gt;
 
 = In Japanese: =
 主な動作手順は次のようになります。
@@ -49,6 +49,9 @@ The main operating procedure is as follows.
 1. https://zipaddr2.com/wordpress/popup.png
 
 == Changelog ==
+
+= 1.25 =
+We supported WPForms.
 
 = 1.24 =
 The setting options have been reviewed.
