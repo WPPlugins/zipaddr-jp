@@ -50,6 +50,9 @@ The main operating procedure is as follows.
 
 == Changelog ==
 
+= 1.26 =
+We supported Visual Form Builder.
+
 = 1.25 =
 We supported WPForms.
 

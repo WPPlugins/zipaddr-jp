@@ -126,7 +126,7 @@ SF：<input type="text" name="sys_sfon" size="5" maxlength="4" value="<?php zipa
 ▼有償版のご利用には別途、<a href="<?php zipaddr_e(zipaddr2COM) ?>use/" target="_blank">利用申請（有償）</a> が必要となります。<br />
 ▼[システム拡張AP識別子（'_'区切り）]<br />
 　指定可能なAP：WooCommerce、Welcart<br />
-　自動判定：Ninja Forms、Trust Form、WP-Members、WPForms<br />
+　自動判定：Ninja Forms、Trust Form、WP-Members、WPForms、Visual Form Builde<br />
 <div class="btn-area">
 	<ul><li>
 		<input type="hidden" name="zipaddr_token" value="<?php zipaddr_e($token) ?>" />
