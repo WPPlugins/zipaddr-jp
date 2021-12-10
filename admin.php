@@ -36,7 +36,7 @@ function zipaddr_conf(){
 				$array[$keys]= $da;
 				$$keys= $da;
 			}
-			if( $sys_site < "1" || "4" < $sys_site )    $array[zipaddr_SYS.'site']= "4";
+			if( $sys_site < "1" || "5" < $sys_site )    $array[zipaddr_SYS.'site']= "4";
 			if( $sys_keta < "5" || "7" < $sys_keta )    $array[zipaddr_SYS.'keta']= "7";
 //			if( $sys_site == "4" )                      $array[zipaddr_SYS.'keta']= "7";
 			if( $sys_site == "2" )                      $array[zipaddr_SYS.'keta']= "5";
@@ -68,7 +68,7 @@ function zipaddr_conf(){
 		if( $sys_keta < 5 ||  7 < $sys_keta ) $sys_keta= "7";
 		if( $sys_pfon < 9 || 25 < $sys_pfon ) $sys_pfon= "";
 		if( $sys_sfon < 9 || 25 < $sys_sfon ) $sys_sfon= "";
-		$sit= array("4" => "商用版サイト（default）","2" => "有償版ガイダンス有り","3" => "有償版ガイダンス無し");
+		$sit= array("4" => "商用版サイト（default）","5" => "商用版サイト（zipaddra.js）","2" => "有償版ガイダンス有り","3" => "有償版ガイダンス無し");
 //		$kta= array("5" => "5桁～", "6" => "6桁～", "7" => "7桁～（default）");
 //		$keta= zipaddr_radio("sys_keta", $sys_keta, $kta);
 		$site= zipaddr_radio("sys_site", $sys_site, $sit);
@@ -125,8 +125,8 @@ SF：<input type="text" name="sys_sfon" size="5" maxlength="4" value="<?php zipa
 ※有償版は利用申請をしないと動きません。<br />
 ▼有償版のご利用には別途、<a href="<?php zipaddr_e(zipaddr2COM) ?>use/" target="_blank">利用申請（有償）</a> が必要となります。<br />
 ▼[システム拡張AP識別子（'_'区切り）]<br />
-　指定可能なAP：WooCommerce、Welcart<br />
-　自動判定：Ninja Forms、Trust Form、WP-Members、WPForms、Visual Form Builde<br />
+　指定可能なAP：Welcart<br />
+　自動判定：WooCommerce、Trust Form、Ninja Forms、WP-Members、WPForms、Visual Form Builder<br />
 <div class="btn-area">
 	<ul><li>
 		<input type="hidden" name="zipaddr_token" value="<?php zipaddr_e($token) ?>" />
