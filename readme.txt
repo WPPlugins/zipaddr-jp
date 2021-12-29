@@ -4,7 +4,7 @@ Donate link: https://zipaddr2.com/wordpress/
 Tags: zipaddr, zip, address, plugin, ajax, cross-domain
 Requires at least: 3.7
 Tested up to: 5.8
-Stable tag: 1.28
+Stable tag: 1.29
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -49,6 +49,9 @@ The main operating procedure is as follows.
 1. https://zipaddr2.com/wordpress/popup.png
 
 == Changelog ==
+
+= 1.29 =
+We fixed a bug associated with WooCommerce.
 
 = 1.28 =
 We have added an extended version of "zipaddra.js".

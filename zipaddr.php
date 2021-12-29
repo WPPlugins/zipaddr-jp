@@ -16,6 +16,7 @@ function zipaddr_jp_change($output, $opt=""){
 	$sysid[6]= "WPForms,    wpforms";
 	$sysid[7]= "VisualFB,   visualformb";
 	$sysid[8]= "WooCommerce,woocommerce";
+	$sysid[99]="###other###,";
 //
 	$contf7= strstr($output, 'wpcf7-form-');      //Contact Form 7
 	$mwform= strstr($output, 'mw_wp_form_');      //MW WP Form
@@ -24,7 +25,8 @@ function zipaddr_jp_change($output, $opt=""){
 	$wpmem=  strstr($output, 'id="wpmem_reg"');   //WP-Members
 	$wpfms=  strstr($output, 'id="wpforms-form-');//WPForms
 	$visufb= strstr($output, 'vfb-form-');        //Visual Forms Builder
-	$woocom= strstr($output, 'woocommerce-form'); //Woo Commerce
+	$woocmb= strstr($output, 'woocommerce-billing'); //Woo Commerce
+	$woocms= strstr($output, 'woocommerce-shipping');//Woo Commerce
 	$yubin=  strstr($output, '郵便番号');
 //フォームの自動判定
 	$sid= "";
@@ -35,7 +37,8 @@ function zipaddr_jp_change($output, $opt=""){
 	else if( !empty($wpmem) ) {$sid= 5; $sys_dyna="1";}
 	else if( !empty($wpfms) )  $sid= 6;
 	else if( !empty($visufb) ) $sid= 7;
-	else if( !empty($woocom) ) $sid= 8;
+	else if( !empty($woocmb) || !empty($woocms) ) $sid= 8;
+	else if( empty($sys_syid)) $sid= 99;
 //
 	if( strstr($output,'zip')==true || strstr($output,'postc')==true || $sys_drct!="" ){;} //kword
 	else
