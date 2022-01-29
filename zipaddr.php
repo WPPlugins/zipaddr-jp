@@ -16,6 +16,7 @@ function zipaddr_jp_change($output, $opt=""){
 	$sysid[6]= "WPForms,    wpforms";
 	$sysid[7]= "VisualFB,   visualformb";
 	$sysid[8]= "WooCommerce,woocommerce";
+	$sysid[9]= "Welcart2,   welcart2";
 	$sysid[99]="###other###,";
 //
 	$contf7= strstr($output, 'wpcf7-form-');      //Contact Form 7
@@ -27,6 +28,7 @@ function zipaddr_jp_change($output, $opt=""){
 	$visufb= strstr($output, 'vfb-form-');        //Visual Forms Builder
 	$woocmb= strstr($output, 'woocommerce-billing'); //Woo Commerce
 	$woocms= strstr($output, 'woocommerce-shipping');//Woo Commerce
+	$welcart=strstr($output, '[zipcode]');        //Welcart
 	$yubin=  strstr($output, '郵便番号');
 //フォームの自動判定
 	$sid= "";
@@ -38,6 +40,7 @@ function zipaddr_jp_change($output, $opt=""){
 	else if( !empty($wpfms) )  $sid= 6;
 	else if( !empty($visufb) ) $sid= 7;
 	else if( !empty($woocmb) || !empty($woocms) ) $sid= 8;
+	else if( !empty($welcart) )$sid= 9;
 	else if( empty($sys_syid)) $sid= 99;
 //
 	if( strstr($output,'zip')==true || strstr($output,'postc')==true || $sys_drct!="" ){;} //kword
@@ -53,7 +56,7 @@ if(isset($_SERVER['HTTPS'])) {$http=(empty($_SERVER['HTTPS'])||$_SERVER['HTTPS']
 	$pth= isset($_SERVER['SERVER_NAME']) ?  $http.'://'.$_SERVER['SERVER_NAME'] : ""; // host用
 	if( empty($sys_site) ) $sys_site= "4";        // パラメータの初期変換
 	if( empty($sys_keta) ) $sys_keta= "7";
-	if( $sys_site=="1"  || $opt!="" ) $sys_site= "4"; // welcartはzipaddrx.js
+//	if( $sys_site=="1"  || $opt!="" ) $sys_site= "4"; // welcartはzipaddrx.js
 	if( $sys_keta < 5 ||  7 < $sys_keta ) $sys_keta= "7";
 	if( $sys_pfon < 9 || 25 < $sys_pfon ) $sys_pfon= "";
 	if( $sys_sfon < 9 || 25 < $sys_sfon ) $sys_sfon= "";
@@ -64,8 +67,8 @@ if(isset($_SERVER['HTTPS'])) {$http=(empty($_SERVER['HTTPS'])||$_SERVER['HTTPS']
 		if( empty($wk) || empty($wk2) ) $lcpath= zipaddr_git.'zipaddr.css'; // 定義がなければ補う
 	 }                                   // 変換の判定開始
                                          $uls= zipaddr_COM.'js/zipaddr7.js';
- 	 if( $sys_site == "2" )              $uls= zipaddr_git.   'zipaddr3.js';
-else if( $sys_site == "3" )              $uls= zipaddr_git.   'zipaddr30.js';
+ 	 if( $sys_site=="2"||$sys_site=="3") $uls= zipaddr_git.   'zipaddr3.js';
+//se if( $sys_site == "3" )              $uls= zipaddr_git.   'zipaddr30.js';
 else if( $sys_site == "4" )              $uls= zipaddr_git.   'zipaddrx.js';
 else if( $sys_site == "5" )              $uls= zipaddr_git.   'zipaddra.js';
 	$pre=($sys_site=="4") ?  "D." : "ZP.";        // prefix
@@ -86,6 +89,7 @@ else if( $sys_site == "5" )              $uls= zipaddr_git.   'zipaddra.js';
 	if( $sys_syid!="" ) $js.= $pre."sysid='". $sys_syid."';";
 	if( $sys_plce!="" ) $js.= $pre."holder='".$sys_plce."';";
 	if( $sys_dyna!="" ) $js.= $pre."dyna='".  $sys_dyna."';";
+	if( $sys_site=="3") $js.= $pre."min='7';";
 	if( defined('zipaddr_IDENT') && zipaddr_IDENT == "3" ) $js.= $pre."usces='1';";
 	$js.= '}</script>';
 //pmファイル生成
