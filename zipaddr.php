@@ -8,7 +8,7 @@ function zipaddr_jp_change($output, $opt=""){
 		$$key= $da;
 	}
 	$sysid= array();
-	$sysid[1]= "ContactForm7,";
+	$sysid[1]= "ContactForm7,contactform7";
 	$sysid[2]= "MWWPForm,";
 	$sysid[3]= "TrustForm,  trustform";
 	$sysid[4]= "NinjaForms, ninjaforms";
@@ -17,35 +17,43 @@ function zipaddr_jp_change($output, $opt=""){
 	$sysid[7]= "VisualFB,   visualformb";
 	$sysid[8]= "WooCommerce,woocommerce";
 	$sysid[9]= "Welcart2,   welcart2";
+	$sysid[10]="MailformPro,mailformpro";
+	$sysid[11]="SnowMonkeyForm,";
 	$sysid[99]="###other###,";
 //
-	$contf7= strstr($output, 'wpcf7-form-');      //Contact Form 7
-	$mwform= strstr($output, 'mw_wp_form_');      //MW WP Form
-	$trustf= strstr($output, '#trust-form');      //Trust Form
-	$ninjaf= strstr($output, 'ninja-forms-');     //Ninja Forms
-	$wpmem=  strstr($output, 'id="wpmem_reg"');   //WP-Members
-	$wpfms=  strstr($output, 'id="wpforms-form-');//WPForms
-	$visufb= strstr($output, 'vfb-form-');        //Visual Forms Builder
-	$woocmb= strstr($output, 'woocommerce-billing'); //Woo Commerce
-	$woocms= strstr($output, 'woocommerce-shipping');//Woo Commerce
-	$welcart=strstr($output, '[zipcode]');        //Welcart
-	$yubin=  strstr($output, '郵便番号');
+	$contf7= strpos($output, 'wpcf7-form-');      //Contact Form 7
+	$mwform= strpos($output, 'mw_wp_form_');      //MW WP Form
+	$trustf= strpos($output, '#trust-form');      //Trust Form
+	$ninjaf= strpos($output, 'ninja-forms-');     //Ninja Forms
+	$wpmem=  strpos($output, 'id="wpmem_reg"');   //WP-Members
+	$wpfms=  strpos($output, 'id="wpforms-form-');//WPForms
+	$visufb= strpos($output, 'vfb-form-');        //Visual Forms Builder
+	$woocmb= strpos($output, 'woocommerce-billing'); //Woo Commerce
+	$woocms= strpos($output, 'woocommerce-shipping');//Woo Commerce
+	$welcart=strpos($output, '[zipcode]');        //Welcart
+	$mailpro=strpos($output, 'mailformpro');      //Mailform Pro
+	$snowmon=strpos($output, 'snow-monkey-form'); //SnowMonkeyForm
+	$yubin=  strpos($output, '郵便番号');
 //フォームの自動判定
 	$sid= "";
-		 if( !empty($contf7) ) $sid= 1;
-	else if( !empty($mwform) ) $sid= 2;
-	else if( !empty($trustf) ) $sid= 3;
-	else if( !empty($ninjaf) ){$sid= 4; $sys_dyna="1";}
-	else if( !empty($wpmem) ) {$sid= 5; $sys_dyna="1";}
-	else if( !empty($wpfms) )  $sid= 6;
-	else if( !empty($visufb) ) $sid= 7;
-	else if( !empty($woocmb) || !empty($woocms) ) $sid= 8;
-	else if( !empty($welcart) )$sid= 9;
-	else if( empty($sys_syid)) $sid= 99;
+		 if( $contf7 !==false ) $sid= 1;
+	else if( $mwform !==false ) $sid= 2;
+	else if( $trustf !==false ) $sid= 3;
+	else if( $ninjaf !==false ){$sid= 4; $sys_dyna="1";}
+	else if( $wpmem  !==false ){$sid= 5; $sys_dyna="1";}
+	else if( $wpfms  !==false ) $sid= 6;
+	else if( $visufb !==false ) $sid= 7;
+	else if( $woocmb !==false || $woocms!==false ) $sid= 8;
+	else if( $welcart!==false ) $sid= 9;
+	else if( $mailpro!==false ) $sid= 10;
+	else if( $snowmon!==false ) $sid= 11;
+	else if( empty($sys_syid))  $sid= 99;
 //
-	if( strstr($output,'zip')==true || strstr($output,'postc')==true || $sys_drct!="" ){;} //kword
+	if( $sid < 99 ){;}                            //自動判定
 	else
-	if( (!empty($wpfms) || !empty($visufb)) && !empty($yubin) ){;}
+	if( strpos($output,'zip')!==false || strpos($output,'postc')!==false || $sys_drct!="" ){;} //kword
+	else
+	if( ($wpfms!==false || $visufb!==false) && $yubin!==false ){;}
 	else  return $output;
 	$apid= "";
 	if( !empty($sid) ) {list($sys_syid,$apid)=explode(",", $sysid[$sid]); $apid=trim($apid);}
@@ -63,8 +71,8 @@ if(isset($_SERVER['HTTPS'])) {$http=(empty($_SERVER['HTTPS'])||$_SERVER['HTTPS']
 	if( $sys_site == "2" || $sys_site == "3" ){
 		$lcpath= $pth.'/css/zipaddr.css';
 		$wk= @file_get_contents($lcpath);
-		$wk2= strstr($wk,"autozip");
-		if( empty($wk) || empty($wk2) ) $lcpath= zipaddr_git.'zipaddr.css'; // 定義がなければ補う
+		$wk2= strpos($wk,"autozip");
+		if( empty($wk) || $wk2===false ) $lcpath= zipaddr_git.'zipaddr.css'; // 定義がなければ補う
 	 }                                   // 変換の判定開始
                                          $uls= zipaddr_COM.'js/zipaddr7.js';
  	 if( $sys_site=="2"||$sys_site=="3") $uls= zipaddr_git.   'zipaddr3.js';
@@ -103,14 +111,14 @@ else if( $sys_site == "5" )              $uls= zipaddr_git.   'zipaddra.js';
 		$sys_parm= str_replace("|", ",", $sys_parm);
 		$js.= '<input type="hidden" name="zipaddr_param" id="zipaddr_param" value="'.$sys_parm.'">';
 	}
-	if( !empty($opt) || !empty($ninjaf) || !empty($visufb) ) {$ans= $output.$js;} //Ninja Forms、Visual Forms Builder
+	if( !empty($opt) || $ninjaf!==false || $visufb!==false ) {$ans= $output.$js;} //Ninja Forms、Visual Forms Builder
 	else
 	if( !empty($sys_drct) ){                      // 無条件挿入
 		$ans= $output;
 		$urlh= isset($_SERVER['REQUEST_URI']) ?  $_SERVER['REQUEST_URI'] : "";
 		$wk= explode(";", $sys_drct);
 		foreach($wk as $ka => $da){
-			if( strstr($urlh,$da)==true ) {$ans=$output.$js; break;}
+			if( strpos($urlh,$da)!==false ) {$ans=$output.$js; break;}
 		}
 	}
 	else
@@ -127,8 +135,8 @@ if(typeof Zip.welorder==='function'){
 	if( wk1!='' && wk2!='' ) {delivery_country=wk1; delivery_pref=wk2;}
 }
 ";
-	$wk0= strstr($script,$keywd1);
-	if( !empty($wk0) ) {$script= str_replace($keywd1, $addon.$keywd1, $script);}
+	$wk0= strpos($script,$keywd1);
+	if( $wk0!==false ) {$script= str_replace($keywd1, $addon.$keywd1, $script);}
 	return $script;
 }
 ?>
