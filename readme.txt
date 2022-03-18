@@ -4,7 +4,7 @@ Donate link: https://zipaddr2.com/wordpress/
 Tags: zipaddr, zip, address, plugin, ajax, cross-domain
 Requires at least: 3.7
 Tested up to: 5.9
-Stable tag: 1.31
+Stable tag: 1.32
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -49,6 +49,9 @@ The main operating procedure is as follows.
 1. https://zipaddr2.com/wordpress/popup.png
 
 == Changelog ==
+
+= 1.32 =
+We supported Snow Monkey Forms and MW WP Form.
 
 = 1.31 =
 We supported Contact Form 7 and Mailfrom Pro.

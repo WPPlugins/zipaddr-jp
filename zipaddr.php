@@ -9,16 +9,16 @@ function zipaddr_jp_change($output, $opt=""){
 	}
 	$sysid= array();
 	$sysid[1]= "ContactForm7,contactform7";
-	$sysid[2]= "MWWPForm,";
-	$sysid[3]= "TrustForm,  trustform";
-	$sysid[4]= "NinjaForms, ninjaforms";
-	$sysid[5]= "WP-Members, wpmembers";
-	$sysid[6]= "WPForms,    wpforms";
-	$sysid[7]= "VisualFB,   visualformb";
-	$sysid[8]= "WooCommerce,woocommerce";
-	$sysid[9]= "Welcart2,   welcart2";
-	$sysid[10]="MailformPro,mailformpro";
-	$sysid[11]="SnowMonkeyForm,";
+	$sysid[2]= "MWWPForm,    mwwpform";
+	$sysid[3]= "TrustForm,   trustform";
+	$sysid[4]= "NinjaForms,  ninjaforms";
+	$sysid[5]= "WP-Members,  wpmembers";
+	$sysid[6]= "WPForms,     wpforms";
+	$sysid[7]= "VisualFB,    visualformb";
+	$sysid[8]= "WooCommerce, woocommerce";
+	$sysid[9]= "Welcart2,    welcart2";
+	$sysid[10]="MailformPro, mailformpro";
+	$sysid[11]="SnowMonkeyForm,snowmonkeyform";
 	$sysid[99]="###other###,";
 //
 	$contf7= strpos($output, 'wpcf7-form-');      //Contact Form 7
