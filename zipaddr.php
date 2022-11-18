@@ -31,7 +31,8 @@ function zipaddr_jp_change($output, $opt=""){
 	$woocmb= strpos($output, 'woocommerce-billing'); //Woo Commerce
 	$woocms= strpos($output, 'woocommerce-shipping');//Woo Commerce
 	$welcart=strpos($output, '[zipcode]');        //Welcart
-	$mailpro=strpos($output, 'mailformpro');      //Mailform Pro
+	$mailpro=strpos($output, 'id="mailformpro"'); //Mailform Pro
+	$mailfor=strpos($output, "mfpc('mailform'");  //Mailform
 	$snowmon=strpos($output, 'snow-monkey-form'); //SnowMonkeyForm
 	$yubin=  strpos($output, '郵便番号');
 //フォームの自動判定
@@ -45,7 +46,7 @@ function zipaddr_jp_change($output, $opt=""){
 	else if( $visufb !==false ) $sid= 7;
 	else if( $woocmb !==false || $woocms!==false ) $sid= 8;
 	else if( $welcart!==false ) $sid= 9;
-	else if( $mailpro!==false ) $sid= 10;
+	else if( $mailpro!==false || $mailfor!==false) $sid= 10;
 	else if( $snowmon!==false ) $sid= 11;
 	else if( empty($sys_syid))  $sid= 99;
 //
