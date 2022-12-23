@@ -69,9 +69,9 @@ function zipaddr_conf(){
 		if( $sys_pfon < 9 || 25 < $sys_pfon ) $sys_pfon= "";
 		if( $sys_sfon < 9 || 25 < $sys_sfon ) $sys_sfon= "";
 		$sit= array("4" => "商用版サイト（default）","5" => "商用版サイト（zipaddra.js）","2" => "有償版ガイダンス有り","3" => "有償版ガイダンス無し");
-//		$kta= array("5" => "5桁～", "6" => "6桁～", "7" => "7桁～（default）");
-//		$keta= zipaddr_radio("sys_keta", $sys_keta, $kta);
+		$gid= array(""  => "表示（default）","1" => "非表示");
 		$site= zipaddr_radio("sys_site", $sys_site, $sit);
+		$gide= zipaddr_radio("sys_gide", $sys_gide, $gid);
 		$param= str_replace("|", ",", $sys_parm);
 		$token= zipaddrjp_str();                  // token
 ?>
@@ -97,6 +97,9 @@ function zipaddr_conf(){
 PC：<input type="text" name="sys_pfon" size="5" maxlength="4" value="<?php zipaddr_e($sys_pfon) ?>" style="ime-mode:disabled;" />　（default: 12）<br />
 SF：<input type="text" name="sys_sfon" size="5" maxlength="4" value="<?php zipaddr_e($sys_sfon) ?>" style="ime-mode:disabled;" />　（default: 20）
         </td>
+    </tr>
+    <tr ><td bgcolor="#f3f3f3">フッター表示オプション<br />（@ZipAddr_xx部分）</td>
+        <td><?php echo($gide) ?></td>
     </tr>
     <tr><td bgcolor="#f3f3f3">placeholder上書（m:住所自動入力）</td>
         <td><input type="text" name="sys_plce" size="25" maxlength="50" value="<?php zipaddr_e($sys_plce) ?>" /></td>

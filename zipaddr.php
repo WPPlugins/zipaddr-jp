@@ -21,7 +21,7 @@ function zipaddr_jp_change($output, $opt=""){
 	$sysid[11]="SnowMonkeyForm,snowmonkeyform";
 	$sysid[99]="###other###, tricks";
 //
-	$contf7= strpos($output, 'wpcf7-form-');      //Contact Form 7
+	$contf7= strpos($output, 'wpcf7-form');       //Contact Form 7
 	$mwform= strpos($output, 'mw_wp_form_');      //MW WP Form
 	$trustf= strpos($output, '#trust-form');      //Trust Form
 	$ninjaf= strpos($output, 'ninja-forms-');     //Ninja Forms
@@ -108,10 +108,16 @@ else if( $sys_site == "5" )              $uls= zipaddr_git.   'zipaddra.js';
 //stylesheetファイル生成
 	if( $sys_site=="2" || $sys_site=="3" ) $js.= '<link rel="stylesheet" href="'.$lcpath.'" />'; // style
 //オウンコード設定パラメータ生成
-	if( $sys_parm != "" ){
+//	if( $sys_parm != "" ){
+		$skip1= "skip=1";
+		$syskip= strpos($sys_parm, $skip1);
+		if( $syskip === false && $sys_gide == "1" ){
+			if( !empty($sys_parm) ) $sys_parm.= "|";
+			$sys_parm.= $skip1;
+		}
 		$sys_parm= str_replace("|", ",", $sys_parm);
-		$js.= '<input type="hidden" name="zipaddr_param" id="zipaddr_param" value="'.$sys_parm.'">';
-	}
+		if( !empty($sys_parm) ) $js.= '<input type="hidden" name="zipaddr_param" id="zipaddr_param" value="'.$sys_parm.'">';
+//	}
 	if( !empty($opt) || $ninjaf!==false || $visufb!==false ) {$ans= $output.$js;} //Ninja Forms、Visual Forms Builder
 	else
 	if( !empty($sys_drct) ){                      // 無条件挿入

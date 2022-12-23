@@ -48,7 +48,7 @@ if( !defined('ABSPATH') ) exit;
 
 function zipaddrjp_fld(){
 	return array("site", "keta", "tate", "yoko", "pfon", "sfon", "focs", "syid", "deli",
-		"parm", "plce", "drct", "dyna");
+		"parm", "plce", "drct", "dyna", "gide");
 }
 function zipaddrjp_str($leng=16){
 	$ans= null;
