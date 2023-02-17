@@ -19,6 +19,7 @@ function zipaddr_jp_change($output, $opt=""){
 	$sysid[9]= "Welcart2,    welcart2";
 	$sysid[10]="MailformPro, mailformpro";
 	$sysid[11]="SnowMonkeyForm,snowmonkeyform";
+	$sysid[12]="TieredWorks, tieredworks";
 	$sysid[99]="###other###, tricks";
 //
 	$contf7= strpos($output, 'wpcf7-form');       //Contact Form 7
@@ -34,6 +35,7 @@ function zipaddr_jp_change($output, $opt=""){
 	$mailpro=strpos($output, 'id="mailformpro"'); //Mailform Pro
 	$mailfor=strpos($output, "mfpc('mailform'");  //Mailform
 	$snowmon=strpos($output, 'snow-monkey-form'); //SnowMonkeyForm
+	$tieredw=strpos($output, 'SF-contact');       //TieredWorks
 	$yubin=  strpos($output, '郵便番号');
 //フォームの自動判定
 	$sid= "";
@@ -48,6 +50,7 @@ function zipaddr_jp_change($output, $opt=""){
 	else if( $welcart!==false ) $sid= 9;
 	else if( $mailpro!==false || $mailfor!==false) $sid= 10;
 	else if( $snowmon!==false ) $sid= 11;
+	else if( $tieredw!==false ) $sid= 12;
 	else if( empty($sys_syid))  $sid= 99;
 //
 	if( $sid < 99 ){;}                            //自動判定
